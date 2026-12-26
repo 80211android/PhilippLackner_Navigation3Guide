@@ -18,3 +18,11 @@ val sampleNotes = List(100) {
         color = Color(Random.nextLong(0xFFFFFFFF)).copy(alpha = 0.5f)
     )
 }
+
+
+val oneNote = Note(
+    id = 7,
+    title = "seven",
+    content = "  contents ",
+    color = Color(Random.nextLong(0xFFFFFFFF)).copy(alpha = 0.5f)
+)

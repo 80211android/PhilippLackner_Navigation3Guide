@@ -2,18 +2,16 @@ package com.plcoding.navigation3guide.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavEntry
-import androidx.navigation3.runtime.NavEntryWrapper
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSavedStateNavEntryDecorator
-import androidx.navigation3.ui.DialogSceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import androidx.navigation3.ui.rememberSceneSetupNavEntryDecorator
 import com.plcoding.navigation3guide.note.NoteDetailScreenUi
-import com.plcoding.navigation3guide.note.NoteListScreenUi
+import com.plcoding.navigation3guide.note.notelist.NoteListScreenUi
+import com.plcoding.navigation3guide.note.sampleNotes
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -48,6 +46,10 @@ fun NavigationRoot(
                         NoteListScreenUi(
                             onNoteClick = { noteId ->
                                 backStack.add(NoteDetailScreen(noteId))
+                            },
+                             modifier = modifier,
+                            koinViewModel {
+                                parametersOf(sampleNotes)
                             }
                         )
                     }
